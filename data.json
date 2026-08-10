@@ -1,6 +1,7 @@
 [
   {
     "id": "demo-1",
+    "email": "aditi.24ei@kct.ac.in",
     "name": "Aditi Rao",
     "date": "2026-08-04",
     "category": "Firmware",
@@ -12,6 +13,7 @@
   },
   {
     "id": "demo-2",
+    "email": "karthik.24ei@kct.ac.in",
     "name": "Karthik Iyer",
     "date": "2026-08-05",
     "category": "PCB Design",
@@ -24,6 +26,7 @@
   },
   {
     "id": "demo-3",
+    "email": "priya.24ei@kct.ac.in",
     "name": "Priya Menon",
     "date": "2026-08-06",
     "category": "Testing",

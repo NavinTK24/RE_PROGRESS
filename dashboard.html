@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Field Log — Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="auth.css" />
+
+<script>
+  if (localStorage.getItem('logbook-theme') === 'dark' ||
+     (!localStorage.getItem('logbook-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body class="min-h-screen">
+
+  <header class="header-bar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="logo-mark" aria-hidden="true">LOG</span>
+        <div>
+          <h1 class="font-display text-lg sm:text-xl font-semibold tracking-tight leading-none">
+            Field Log <span class="text-accent">/</span> <span id="teamNameLabel">Team Progress Portal</span>
+          </h1>
+          <p id="liveClock" class="font-mono text-[11px] uppercase tracking-widest text-soft mt-1"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="whoami" class="font-mono text-xs text-soft hidden sm:inline"></span>
+        <button id="themeToggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 block dark:hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="signOutBtn" class="btn-primary">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-24">
+
+    <div id="loadingState" class="state-block">
+      <div class="pulse-bar"></div>
+      <p class="font-mono text-xs text-soft mt-3">Checking your session…</p>
+    </div>
+
+    <!-- ---------- ADMIN VIEW ---------- -->
+    <section id="adminView" class="hidden">
+      <h2 class="font-display text-xl font-semibold mb-1">Admin panel</h2>
+      <p class="font-mono text-xs text-soft mb-6">Approve access requests and manage teams. The per-team roster and member profile views are coming in the next build phase.</p>
+
+      <div class="control-strip mb-8">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display font-semibold">Pending approvals</h3>
+          <span id="pendingCount" class="stamp-tag">0 waiting</span>
+        </div>
+        <div id="pendingList"></div>
+        <p id="pendingEmpty" class="font-mono text-xs text-soft hidden">Nothing waiting on you right now.</p>
+      </div>
+
+      <div class="control-strip">
+        <h3 class="font-display font-semibold mb-3">Teams</h3>
+        <div id="teamBoxes" class="flex flex-wrap gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ---------- MEMBER VIEW ---------- -->
+    <section id="memberView" class="hidden">
+      <div class="state-block" style="text-align:left; padding:32px;">
+        <h2 class="font-display text-xl font-semibold mb-2">Welcome, <span id="memberEmail"></span></h2>
+        <p class="font-mono text-xs text-soft leading-relaxed">
+          You're logged in and approved. Your full workspace — daily logs,
+          to-dos, project updates, file &amp; profile uploads, reminders — is
+          being built next. This is just confirming auth + approval works
+          end to end.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="supabase-client.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

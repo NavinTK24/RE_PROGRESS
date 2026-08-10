@@ -99,6 +99,7 @@ function normalizeEntry(raw) {
   return {
     id: raw.id || (raw.name + raw.date + (raw.timestamp || "")),
     name: String(raw.name).trim(),
+    email: raw.email ? String(raw.email).trim() : "",
     date: raw.date,
     category: (raw.category || "General").trim(),
     content: raw.content || raw.log || "",

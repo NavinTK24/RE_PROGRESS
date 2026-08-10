@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Field Log — Sign In</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="auth.css" />
+
+<script>
+  if (localStorage.getItem('logbook-theme') === 'dark' ||
+     (!localStorage.getItem('logbook-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="header-bar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="logo-mark" aria-hidden="true">LOG</span>
+        <div>
+          <h1 class="font-display text-lg sm:text-xl font-semibold tracking-tight leading-none">
+            Field Log <span class="text-accent">/</span> <span id="teamNameLabel">Team Progress Portal</span>
+          </h1>
+          <p id="liveClock" class="font-mono text-[11px] uppercase tracking-widest text-soft mt-1"></p>
+        </div>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 block dark:hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist">
+        <button id="tabLogin" class="auth-tab is-active" role="tab" aria-selected="true">Log In</button>
+        <button id="tabSignup" class="auth-tab" role="tab" aria-selected="false">Sign Up</button>
+      </div>
+
+      <p id="authMessage" class="auth-message hidden"></p>
+
+      <!-- ---------- LOGIN FORM ---------- -->
+      <form id="loginForm" class="auth-form">
+        <div>
+          <label class="field-label" for="loginEmail">Username (college email)</label>
+          <input id="loginEmail" type="email" required placeholder="you@kct.ac.in" class="field-input" autocomplete="username" />
+        </div>
+        <div>
+          <label class="field-label" for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required class="field-input" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-primary w-full justify-center mt-1">Log In</button>
+      </form>
+
+      <!-- ---------- SIGNUP FORM ---------- -->
+      <form id="signupForm" class="auth-form hidden">
+        <div>
+          <label class="field-label" for="signupEmail">Username (college email)</label>
+          <input id="signupEmail" type="email" required placeholder="you@kct.ac.in" class="field-input" autocomplete="username" />
+          <p class="field-hint">Must be your @kct.ac.in address.</p>
+        </div>
+        <div>
+          <label class="field-label" for="signupTeam">Team</label>
+          <select id="signupTeam" required class="field-input">
+            <option value="" disabled selected>Loading teams…</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="signupPassword">Create a password</label>
+          <input id="signupPassword" type="password" required minlength="8" class="field-input" autocomplete="new-password" />
+          <p class="field-hint">This is a new password for this site only — not your college login.</p>
+        </div>
+        <div>
+          <label class="field-label" for="signupPassword2">Confirm password</label>
+          <input id="signupPassword2" type="password" required minlength="8" class="field-input" autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn-primary w-full justify-center mt-1">Request Access</button>
+        <p class="field-hint">An admin has to approve your account before you can log in. You'll be able to try logging in once they do.</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="border-t border-token">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center">
+      <p class="font-mono text-[11px] text-soft">Static site · $0 hosting · Auth &amp; data on Supabase's free tier</p>
+    </div>
+  </footer>
+
+  <script src="supabase-client.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
